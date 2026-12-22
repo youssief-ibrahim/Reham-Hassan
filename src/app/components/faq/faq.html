@@ -1,1 +1,31 @@
-<p>faq works!</p>
+<section id="faq" class="bg-white py-16 lg:py-24">
+  <div class="container">
+    <div class="text-center mb-12">
+      <span class="text-secondary font-medium">نجيب عن استفساراتك</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-3 mb-4">الأسئلة الشائعة</h2>
+      <p class="text-muted text-lg">إجابات عن أكثر الأسئلة شيوعاً حول خدماتنا وعلاجاتنا</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-4">
+      @for (item of questions; track item.id) {
+        <div class="bg-white rounded-2xl border border-primary-600/20 hover:border-primary-600 transition-colors duration-300">
+          <button (click)="toggleQuestion(item.id)" [attr.aria-expanded]="openedQuestions().includes(item.id)"
+            class="flex items-center justify-between gap-4 w-full p-5 md:p-6 text-start cr">
+            <h4  class="text-lg font-tight text-heading">{{ item.question }}</h4>
+            <i class="fa-solid text-primary-700 shrink-0" [class.fa-chevron-up]="openedQuestions().includes(item.id)" [class.fa-chevron-down]="!openedQuestions().includes(item.id)"></i>
+          </button>
+
+            <div class="grid transition-all duration-300 ease-in-out"
+                [class.grid-rows-[1fr]]="openedQuestions().includes(item.id)"
+                [class.grid-rows-[0fr]]="!openedQuestions().includes(item.id)">
+                <div class="overflow-hidden min-h-0">
+                    <div class="px-5 md:px-6 pb-6">
+                    <p class="border-t border-gray-200 pt-5 text-muted leading-loose">{{ item.answer }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
