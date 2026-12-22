@@ -1,0 +1,232 @@
+import { IServiceCategory } from '../interfaces/iservice';
+
+export const categories: IServiceCategory[] = [
+  {
+    id: 1,
+    name: 'الأمراض الجلدية',
+    englishName: 'Clinical Dermatology',
+    icon: 'fa-solid fa-stethoscope',
+    services: [
+      {
+        id: 1,
+        name: 'علاج حب الشباب',
+        englishName: 'Acne Vulgaris',
+        treatment: 'حب الشباب والبثور والتهابات البشرة.',
+        benefits: 'تقليل الالتهابات وتحسين مظهر البشرة.',
+        sideEffects: 'قد تشمل الجفاف والاحمرار والتهيج.',
+        medicalInfo: 'يتم تحديد العلاج حسب نوع البشرة وشدة الحالة.'
+      },
+      {
+        id: 2,
+        name: 'علاج الإكزيما',
+        englishName: 'Eczema',
+        treatment: 'التهابات الجلد والحكة والجفاف.',
+        benefits: 'تخفيف الحكة والالتهابات وتحسين حاجز البشرة.',
+        sideEffects: 'تختلف حسب نوع العلاج المستخدم.',
+        medicalInfo: 'تحتاج بعض الحالات إلى متابعة دورية لتجنب الانتكاسات.'
+      },
+      {
+        id: 3,
+        name: 'علاج الوردية',
+        englishName: 'Rosacea',
+        treatment: 'احمرار الوجه والالتهابات المصاحبة للوردية.',
+        benefits: 'السيطرة على الاحمرار وتحسين مظهر البشرة.',
+        sideEffects: 'قد يحدث جفاف أو تهيج مؤقت.',
+        medicalInfo: 'يُنصح بتجنب المحفزات واستخدام واقي الشمس.'
+      },
+      {
+        id: 4,
+        name: 'النخالية الوردية',
+        englishName: 'Pityriasis Rosea',
+        treatment: 'الطفح الجلدي والبقع الوردية المصحوبة بالحكة.',
+        benefits: 'تخفيف الحكة والأعراض المصاحبة.',
+        sideEffects: 'تختلف حسب العلاج المستخدم.',
+        medicalInfo: 'تتحسن معظم الحالات تلقائياً خلال عدة أسابيع.'
+      },
+      {
+        id: 5,
+        name: 'الفطريات الجلدية والتينيا',
+        englishName: 'Fungal Infections',
+        treatment: 'العدوى الفطرية التي تصيب الجلد.',
+        benefits: 'السيطرة على العدوى وتخفيف الأعراض.',
+        sideEffects: 'قد يحدث تهيج موضعي مع بعض العلاجات.',
+        medicalInfo: 'يتم اختيار العلاج وفقاً لنوع العدوى ومكان الإصابة.'
+      },
+      {
+        id: 6,
+        name: 'علاج ندبات حب الشباب',
+        englishName: 'Acne Scars',
+        treatment: 'الندبات والحفر الناتجة عن حب الشباب.',
+        benefits: 'تحسين ملمس البشرة وتقليل ظهور الندبات.',
+        sideEffects: 'احمرار أو تورم أو تغيرات في التصبغ حسب الإجراء.',
+        medicalInfo: 'تختلف خطة العلاج وعدد الجلسات حسب نوع الندبات.'
+      },
+      {
+        id: 7,
+        name: 'علاج جفاف البشرة',
+        englishName: 'Dry Skin',
+        treatment: 'جفاف الجلد والتشققات والخشونة.',
+        benefits: 'تحسين ترطيب البشرة واستعادة حاجز الجلد.',
+        sideEffects: 'قد تحدث حساسية تجاه بعض المستحضرات.',
+        medicalInfo: 'يتم تحديد السبب واختيار روتين العناية المناسب.'
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: 'أمراض وعلاجات الشعر',
+    englishName: 'Hair Disorders',
+    icon: 'fa-solid fa-spa',
+    services: [
+      {
+        id: 8,
+        name: 'علاج تساقط الشعر',
+        englishName: 'Hair Loss Treatment',
+        treatment: 'تساقط الشعر وضعف كثافته.',
+        benefits: 'السيطرة على التساقط وتحسين نمو الشعر في بعض الحالات.',
+        sideEffects: 'تختلف حسب نوع العلاج.',
+        medicalInfo: 'يتم تشخيص أسباب التساقط قبل تحديد خطة العلاج.'
+      },
+      {
+        id: 9,
+        name: 'حقن البلازما للشعر',
+        englishName: 'PRP Hair Treatment',
+        treatment: 'بعض حالات تساقط الشعر والصلع الوراثي.',
+        benefits: 'قد تساعد على تحسين كثافة الشعر وتحفيز نموه.',
+        sideEffects: 'ألم بسيط أو تورم أو كدمات مؤقتة.',
+        medicalInfo: 'تختلف الاستجابة وعدد الجلسات من شخص لآخر.'
+      },
+      {
+        id: 10,
+        name: 'الميزوثيرابي للشعر',
+        englishName: 'Hair Mesotherapy',
+        treatment: 'بعض حالات ضعف الشعر وتساقطه.',
+        benefits: 'قد يساعد على تحسين حالة الشعر لدى بعض المرضى.',
+        sideEffects: 'تهيج أو تورم أو حساسية أو عدوى.',
+        medicalInfo: 'الأدلة على فعاليته محدودة وتختلف حسب المواد المستخدمة.'
+      },
+      {
+        id: 11,
+        name: 'الإكسوسوم للشعر',
+        englishName: 'Hair Exosomes',
+        treatment: 'تقنية قيد الدراسة لبعض حالات تساقط الشعر.',
+        benefits: 'تتم دراسة إمكانية دعم نمو الشعر.',
+        sideEffects: 'لم تُحدد جميع المخاطر طويلة المدى بشكل كافٍ.',
+        medicalInfo: 'تقنية ناشئة تحتاج إلى مزيد من الدراسات وتقييم الوضع التنظيمي.'
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: 'الفيلر والبوتوكس',
+    englishName: 'Fillers & Botox',
+    icon: 'fa-solid fa-syringe',
+    services: [
+      {
+        id: 12,
+        name: 'حقن البوتوكس',
+        englishName: 'Botox',
+        treatment: 'التجاعيد التعبيرية وبعض حالات فرط التعرق.',
+        benefits: 'تقليل ظهور التجاعيد التعبيرية بشكل مؤقت.',
+        sideEffects: 'كدمات أو صداع أو ضعف مؤقت في العضلات.',
+        medicalInfo: 'تختلف مدة النتائج حسب المنطقة والحالة.'
+      },
+      {
+        id: 13,
+        name: 'حقن الفيلر',
+        englishName: 'Dermal Fillers',
+        treatment: 'فقدان حجم الوجه وبعض الخطوط والتجاعيد.',
+        benefits: 'استعادة الحجم وتحسين تناسق ملامح الوجه.',
+        sideEffects: 'تورم وكدمات، وقد تحدث مضاعفات وعائية خطيرة في حالات نادرة.',
+        medicalInfo: 'يتم اختيار المادة والكمية المناسبة بعد التقييم الطبي.'
+      },
+      {
+        id: 14,
+        name: 'محفزات الكولاجين',
+        englishName: 'Biostimulators',
+        treatment: 'فقدان مرونة البشرة وحجمها.',
+        benefits: 'تحفيز إنتاج الكولاجين وتحسين مظهر البشرة تدريجياً.',
+        sideEffects: 'تورم أو كدمات أو تكون تكتلات.',
+        medicalInfo: 'تظهر النتائج تدريجياً وتختلف حسب المادة المستخدمة.'
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: 'العلاجات بالليزر',
+    englishName: 'Laser Therapies',
+    icon: 'fa-solid fa-wand-magic-sparkles',
+    services: [
+      {
+        id: 15,
+        name: 'الفراكشنال ليزر',
+        englishName: 'Fractional CO2 Laser',
+        treatment: 'ندبات حب الشباب وبعض التجاعيد ومشكلات ملمس البشرة.',
+        benefits: 'تحسين ملمس البشرة وتقليل ظهور الندبات.',
+        sideEffects: 'احمرار وتقشر وتغيرات محتملة في التصبغ.',
+        medicalInfo: 'يتم تحديد الإعدادات وفترة التعافي حسب نوع البشرة.'
+      },
+      {
+        id: 16,
+        name: 'إزالة الشعر بالليزر',
+        englishName: 'Laser Hair Removal',
+        treatment: 'الشعر غير المرغوب فيه بمناطق الجسم المختلفة.',
+        benefits: 'تقليل نمو الشعر على المدى الطويل.',
+        sideEffects: 'احمرار أو تهيج أو تغيرات في التصبغ.',
+        medicalInfo: 'تحتاج النتائج إلى عدة جلسات حسب طبيعة الشعر والبشرة.'
+      }
+    ]
+  },
+  {
+    id: 5,
+    name: 'الجراحات الجلدية',
+    englishName: 'Surgical Dermatology',
+    icon: 'fa-solid fa-user-doctor',
+    services: [
+      {
+        id: 17,
+        name: 'إزالة الزوائد الجلدية',
+        englishName: 'Skin Tag Removal',
+        treatment: 'الزوائد الجلدية الحميدة.',
+        benefits: 'إزالة الزوائد المزعجة وتحسين مظهر الجلد.',
+        sideEffects: 'احمرار أو نزيف بسيط أو ندبات محتملة.',
+        medicalInfo: 'يتم فحص الزوائد قبل اختيار طريقة الإزالة.'
+      },
+      {
+        id: 18,
+        name: 'علاج السنط والثآليل',
+        englishName: 'Warts Treatment',
+        treatment: 'الثآليل الجلدية الناتجة عن العدوى الفيروسية.',
+        benefits: 'إزالة الثآليل وتقليل انتشارها.',
+        sideEffects: 'ألم أو احمرار أو ظهور فقاعات حسب طريقة العلاج.',
+        medicalInfo: 'قد تحتاج بعض الحالات إلى أكثر من جلسة وقد تتكرر الإصابة.'
+      }
+    ]
+  },
+  {
+    id: 6,
+    name: 'أجهزة العيادة المتقدمة',
+    englishName: 'Advanced Devices',
+    icon: 'fa-solid fa-microscope',
+    services: [
+      {
+        id: 19,
+        name: 'الهيدرافيشل',
+        englishName: 'HydraFacial',
+        treatment: 'تراكم الشوائب وجفاف البشرة.',
+        benefits: 'تنظيف البشرة وترطيبها وتحسين مظهرها.',
+        sideEffects: 'احمرار أو حساسية مؤقتة.',
+        medicalInfo: 'يتم تقييم البشرة واختيار المستحضرات المناسبة لها.'
+      },
+      {
+        id: 20,
+        name: 'الديرمابن',
+        englishName: 'Dermapen',
+        treatment: 'بعض الندبات والخطوط الدقيقة ومشكلات ملمس البشرة.',
+        benefits: 'تحفيز الكولاجين وتحسين ملمس البشرة تدريجياً.',
+        sideEffects: 'احمرار أو تورم أو تهيج أو عدوى محتملة.',
+        medicalInfo: 'يتم تحديد عمق الإبر وعدد الجلسات حسب الحالة.'
+      }
+    ]
+  }
+];

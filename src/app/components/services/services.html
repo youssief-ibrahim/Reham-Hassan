@@ -1,0 +1,137 @@
+<section id="services" class="bg-background py-16 lg:py-24">
+  <div class="container">
+
+    <div class="text-center mb-12">
+      <span class="text-secondary font-medium">خدماتنا الطبية</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-3 mb-4">خدمات العيادة</h2>
+      <p class="text-muted text-lg">رعاية متكاملة لصحة وجمال بشرتك وشعرك</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 items-start gap-6">
+
+      <div class="min-w-0 flex lg:flex-col gap-3 overflow-x-auto lg:overflow-visible scrollbar-hide snap-x snap-mandatory lg:snap-none pb-3 lg:pb-0">
+
+        @for (category of categories; track category.id) {
+
+          <button
+            (click)="selectCategory(category.id)"
+            [class.bg-primary-600]="selectedCategory() === category.id"
+            [class.bg-white]="selectedCategory() !== category.id"
+            class="flex items-center gap-4 p-4 min-w-[230px] lg:min-w-0 shrink-0 snap-start rounded-2xl text-start border border-primary-600/20 hover:border-primary-600 transition-all duration-300 cr">
+
+            <div class="size-12 shrink-0 rounded-full bg-primary-50 flex items-center justify-center text-secondary text-xl">
+              <i [class]="category.icon"></i>
+            </div>
+
+            <div>
+              <h3 class="font-bold">{{ category.name }}</h3>
+              <p class="text-xs mt-1">{{ category.englishName }}</p>
+            </div>
+
+          </button>
+
+        }
+
+      </div>
+
+      <div class="min-w-0 lg:col-span-3">
+
+        @if (activeCategory(); as category) {
+
+          <div class="mb-6">
+            <h3 class="text-3xl font-bold">{{ category.name }}</h3>
+            <p class="text-muted mt-1">{{ category.englishName }}</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 items-start gap-5">
+
+            @for (service of category.services; track service.id) {
+
+              <div class="bg-white rounded-2xl border border-primary-600/20 p-5 hover:border-primary-600 transition-colors duration-300">
+
+                <h4 class="text-lg font-semibold mb-3">{{ service.name }}</h4>
+
+                <p class="text-sm text-primary-700 mb-5">
+                  {{ service.englishName }}
+                </p>
+
+                <button
+                  (click)="toggleService(service.id)"
+                  [attr.aria-expanded]="openedServices().includes(service.id)"
+                  class="flex items-center justify-between w-full border border-primary-600/30 rounded-xl px-4 py-3 text-secondary-700 hover:bg-primary-50 transition-colors duration-300 cr">
+
+                  {{ openedServices().includes(service.id) ? 'إخفاء التفاصيل' : 'اعرف تفاصيل أكثر' }}
+
+                  <i class="fa-solid"
+                    [class.fa-chevron-up]="openedServices().includes(service.id)"
+                    [class.fa-chevron-down]="!openedServices().includes(service.id)">
+                  </i>
+
+                </button>
+
+                @if (openedServices().includes(service.id)) {
+
+                  <div class="mt-5 pt-5 border-t border-gray-200 space-y-4">
+
+                    <div>
+                      <h5 class="font-bold text-secondary-700 mb-2">
+                        <i class="fa-solid fa-stethoscope ms-1"></i>
+                        دواعي العلاج
+                      </h5>
+
+                      <p class="text-muted leading-relaxed">
+                        {{ service.treatment }}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h5 class="font-bold text-secondary-700 mb-2">
+                        <i class="fa-solid fa-circle-check ms-1"></i>
+                        الفوائد
+                      </h5>
+
+                      <p class="text-muted leading-relaxed">
+                        {{ service.benefits }}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h5 class="font-bold text-secondary-700 mb-2">
+                        <i class="fa-solid fa-circle-exclamation ms-1"></i>
+                        الآثار الجانبية
+                      </h5>
+
+                      <p class="text-muted leading-relaxed">
+                        {{ service.sideEffects }}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h5 class="font-bold text-secondary-700 mb-2">
+                        <i class="fa-solid fa-circle-info ms-1"></i>
+                        معلومات طبية
+                      </h5>
+
+                      <p class="text-muted leading-relaxed">
+                        {{ service.medicalInfo }}
+                      </p>
+                    </div>
+
+                  </div>
+
+                }
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
