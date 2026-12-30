@@ -23,7 +23,6 @@ export class Navbar {
     { name: 'عن الدكتورة', link: '#about' },
     { name: 'الخدمات', link: '#services' },
     { name: 'النتائج', link: '#results' },
-    { name: 'العيادة', link: '#clinic' },
     { name: 'آراء المرضى', link: '#reviews' },
     { name: 'أسئلة شائعة', link: '#faq' },
     { name: 'تواصل معنا', link: '#contact' }
