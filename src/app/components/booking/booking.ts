@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder,ReactiveFormsModule, Validators } from '@angular/forms';
 import { categories } from '../../core/data/services';
 
 @Component({
@@ -11,6 +11,7 @@ import { categories } from '../../core/data/services';
 export class Booking {
 
   private readonly fb = inject(FormBuilder);
+  today = new Date().toLocaleDateString('en-CA');
 
  services = categories.flatMap(category =>
   category.services.map(service => service.name)
@@ -21,7 +22,8 @@ export class Booking {
     phone: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
     service: ['', Validators.required],
     notes: [''],
-    date: ['']
+    date: ['', (control: AbstractControl) =>
+    control.value && control.value < this.today ? { pastDate: true } : null]
   });
 
   bookNow(): void {
