@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { categories } from '../../core/data/services';
 
 @Component({
   selector: 'app-booking',
@@ -11,20 +12,9 @@ export class Booking {
 
   private readonly fb = inject(FormBuilder);
 
-  services = [
-    'كشف جلدية وتشخيص',
-    'علاج حب الشباب وآثاره',
-    'الأمراض الجلدية المزمنة',
-    'علاج تساقط الشعر',
-    'بوتوكس وفيلر',
-    'محفزات الكولاجين',
-    'إزالة الشعر بالليزر',
-    'الفراكشنال ليزر',
-    'علاج التصبغات',
-    'إزالة الزوائد الجلدية والسنط',
-    'هيدرافيشل وديرمابن',
-    'استشارة أخرى'
-  ];
+ services = categories.flatMap(category =>
+  category.services.map(service => service.name)
+);
 
   bookingForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
@@ -51,7 +41,7 @@ export class Booking {
       `التاريخ المناسب: ${date || 'يتم تحديده بالتواصل'}`
     ].join('\n');
 
-    window.open(`https://wa.me/201206257181?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/201064663370?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   }
 
 }
